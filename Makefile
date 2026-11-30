@@ -9,7 +9,7 @@ COVERAGE_FLOOR ?= 92.0
 
 # govulncheck is invoked through 'go run' with an explicit version so local and
 # CI results match without adding the tool to go.mod.
-GOVULNCHECK_VERSION ?= v1.8.0
+GOVULNCHECK_VERSION ?= v1.10.0
 
 # Color definitions for better output formatting
 RED     := \033[31m
