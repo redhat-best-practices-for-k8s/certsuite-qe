@@ -127,7 +127,7 @@ jobs:
 
       - name: Setup up OCP cluster
         if: steps.check-secret.outputs.has-secret == 'true'
-        uses: palmsoftware/quick-ocp@19b5835e69e448dd627ee4cef17c0792e0194a52 # v1.1.1
+        uses: palmsoftware/quick-ocp@ba57d9b555f4e17437a872c6e164de7c56b80195 # v1.1.2
         with:
           ocpPullSecret: $OCP_PULL_SECRET
           bundleCache: true
