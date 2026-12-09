@@ -38,7 +38,7 @@ jobs:
         with:
           shfmt-version: 3.15.0
       - run: shfmt -d scripts/*.sh
-      - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # master
+      - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # master
       - uses: ibiqlik/action-yamllint@2576378a8e339169678f9939646ee3ee325e845c # v3.1.1
         with:
           file_or_dir: .github/workflows/*.yml config/*.yaml
