@@ -33,7 +33,10 @@ jobs:
       - uses: ludeeus/action-shellcheck@00b27aa7cb85167568cb48a3838b75f4265f2bca # master
         with:
           ignore_paths: vendor
+          version: v0.12.0
       - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
+        with:
+          shfmt-version: 3.15.0
       - run: shfmt -d scripts/*.sh
       - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # master
       - uses: ibiqlik/action-yamllint@2576378a8e339169678f9939646ee3ee325e845c # v3.1.1
