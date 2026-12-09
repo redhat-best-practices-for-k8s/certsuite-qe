@@ -38,7 +38,7 @@ assert_line() {
 	local expected="$2"
 	local description="$3"
 
-	if printf '%s\n' "$output" | grep -Fxq -- "$expected"; then
+	if grep -Fxq -- "$expected" <<<"$output"; then
 		pass "$description"
 	else
 		fail "$description (missing line: $expected)"
@@ -50,7 +50,7 @@ refute_line() {
 	local unexpected="$2"
 	local description="$3"
 
-	if printf '%s\n' "$output" | grep -Fxq -- "$unexpected"; then
+	if grep -Fxq -- "$unexpected" <<<"$output"; then
 		fail "$description (unexpected line: $unexpected)"
 	else
 		pass "$description"

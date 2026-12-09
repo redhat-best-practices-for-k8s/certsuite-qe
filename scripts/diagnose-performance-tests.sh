@@ -135,9 +135,9 @@ if [ -n "$WORKER_NODE" ]; then
 		info "CPU Manager State:"
 		echo "$CPU_MANAGER_STATE" | head -5 | tee -a "$OUTPUT_FILE"
 
-		if echo "$CPU_MANAGER_STATE" | grep -q '"policyName":"static"'; then
+		if grep -q '"policyName":"static"' <<<"$CPU_MANAGER_STATE"; then
 			success "CPU Manager Policy: static (required for exclusive CPUs)"
-		elif echo "$CPU_MANAGER_STATE" | grep -q '"policyName":"none"'; then
+		elif grep -q '"policyName":"none"' <<<"$CPU_MANAGER_STATE"; then
 			error "CPU Manager Policy: none (exclusive CPUs not available)"
 		fi
 	else
@@ -152,7 +152,7 @@ if [ -n "$WORKER_NODE" ]; then
 	KERNEL=$(oc debug node/"$WORKER_NODE" -- chroot /host uname -r 2>/dev/null)
 	info "Kernel: $KERNEL"
 
-	if echo "$KERNEL" | grep -qi "rt"; then
+	if grep -qi "rt" <<<"$KERNEL"; then
 		success "Real-time kernel detected"
 	else
 		info "Standard kernel (not RT)"
@@ -385,7 +385,7 @@ fi
 
 # Check 3: CPU manager policy
 if [ -n "$CPU_MANAGER_STATE" ]; then
-	if echo "$CPU_MANAGER_STATE" | grep -q '"policyName":"none"'; then
+	if grep -q '"policyName":"none"' <<<"$CPU_MANAGER_STATE"; then
 		error "ISSUE: CPU Manager policy is 'none'"
 		info "  → Exclusive CPUs cannot be assigned"
 		info "  → Configure static CPU manager policy via PerformanceProfile"
