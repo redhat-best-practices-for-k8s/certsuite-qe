@@ -22,26 +22,14 @@ var _ = Describe("performance-exclusive-cpu-pool-rt-scheduling-policy", Label("p
 	)
 
 	BeforeEach(func() {
-		By("Check if running on Kind cluster")
-
-		if globalhelper.IsKindCluster() {
-			Skip("Exclusive CPU pool tests are not supported on Kind cluster")
-		}
-
-		By("Verify cluster is configured for exclusive CPU pools")
-		configured, reason, err := globalhelper.IsClusterConfiguredForExclusiveCPUs()
-		Expect(err).ToNot(HaveOccurred())
-
-		if !configured {
-			Skip("Cluster not configured for exclusive CPU pools: " + reason)
-		}
+		globalhelper.SkipIfClusterNotConfiguredForExclusiveCPUs()
 
 		// Create random namespace and keep original report and certsuite config directories
 		randomNamespace, randomReportDir, randomCertsuiteConfigDir =
 			globalhelper.BeforeEachSetupWithRandomPrivilegedNamespace(tsparams.PerformanceNamespace)
 
 		By("Define certsuite config file")
-		err = globalhelper.DefineCertsuiteConfig(
+		err := globalhelper.DefineCertsuiteConfig(
 			[]string{randomNamespace},
 			[]string{tsparams.TestPodLabel},
 			[]string{},
