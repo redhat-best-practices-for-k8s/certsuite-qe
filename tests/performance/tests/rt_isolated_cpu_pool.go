@@ -45,7 +45,7 @@ var _ = Describe("performance-isolated-cpu-pool-rt-scheduling-policy", Serial, L
 	})
 
 	It("One pod running in isolated cpu pool and rt cpu scheduling policy", func() {
-		skipIfClusterNotConfiguredForExclusiveCPUs()
+		globalhelper.SkipIfClusterNotConfiguredForExclusiveCPUs()
 
 		By("Define runtime class")
 		rtc := runtimeclass.DefineRunTimeClass(tsparams.CertsuiteRunTimeClass)
@@ -91,7 +91,7 @@ var _ = Describe("performance-isolated-cpu-pool-rt-scheduling-policy", Serial, L
 	})
 
 	It("One pod running in isolated cpu pool and non-rt scheduling policy", func() {
-		skipIfClusterNotConfiguredForExclusiveCPUs()
+		globalhelper.SkipIfClusterNotConfiguredForExclusiveCPUs()
 
 		By("Define runtime class")
 		rtc := runtimeclass.DefineRunTimeClass(tsparams.CertsuiteRunTimeClass)
@@ -156,24 +156,3 @@ var _ = Describe("performance-isolated-cpu-pool-rt-scheduling-policy", Serial, L
 		Expect(err).ToNot(HaveOccurred())
 	})
 })
-
-// skipIfClusterNotConfiguredForExclusiveCPUs skips the spec when the cluster cannot
-// provide an isolated CPU pool. Without a PerformanceProfile the CPU Manager policy is
-// 'none', so an RT pod with a runtime class and cpu-load-balancing annotations never
-// becomes Ready and the spec fails instead of being skipped.
-func skipIfClusterNotConfiguredForExclusiveCPUs() {
-	By("Check if running on Kind cluster")
-
-	if globalhelper.IsKindCluster() {
-		Skip("Exclusive CPU pool tests are not supported on Kind cluster")
-	}
-
-	By("Verify cluster is configured for exclusive CPU pools")
-
-	configured, reason, err := globalhelper.IsClusterConfiguredForExclusiveCPUs()
-	Expect(err).ToNot(HaveOccurred())
-
-	if !configured {
-		Skip("Cluster not configured for exclusive CPU pools: " + reason)
-	}
-}
