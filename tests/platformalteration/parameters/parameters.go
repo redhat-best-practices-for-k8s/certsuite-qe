@@ -59,5 +59,5 @@ const (
 
 	SampleWorkloadImage = "registry.access.redhat.com/ubi9/ubi-minimal:latest"
 
-	IstioVersion = "1.32.1"
+	IstioVersion = "1.32.2"
 )
