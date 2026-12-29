@@ -34,7 +34,7 @@ jobs:
         with:
           ignore_paths: vendor
           version: v0.12.0
-      - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
+      - uses: mfinelli/setup-shfmt@3322b7e3451eefe35e3b34bc5f22218f232096f2 # v5.0.0
         with:
           shfmt-version: 3.15.0
       - run: shfmt -d scripts/*.sh
